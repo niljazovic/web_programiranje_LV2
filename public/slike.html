@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO meta tag: opis galerije -->
+  <meta name="description" content="Galerija filmskih slika iz Netflix kataloga.">
+
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/style_slike.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <title>Galerija | Netflix Filmovi</title>
+</head>
+<body>
+
+  <!-- CSS-only lightbox overlayevi za svaku sliku -->
+  <!-- Tehnika: :target pseudo-klasa - aktivira se kad ID odgovara URL hashu -->
+<div id="lb1"  class="lightbox-overlay"><img src="https://picsum.photos/seed/film1/900/600"  alt="Velika slika 1"  loading="lazy"><p class="lightbox-caption">Slika 1</p><a href="#" class="lightbox-close">&#x2715; Zatvori</a></div>
+<div id="lb2"  class="lightbox-overlay"><img src="https://picsum.photos/seed/film2/900/600"  alt="Velika slika 2"  loading="lazy"><p class="lightbox-caption">Slika 2</p><a href="#" class="lightbox-close">&#x2715; Zatvori</a></div>
+<div id="lb3"  class="lightbox-overlay"><img src="https://picsum.photos/seed/film3/900/600"  alt="Velika slika 3"  loading="lazy"><p class="lightbox-caption">Slika 3</p><a href="#" class="lightbox-close">&#x2715; Zatvori</a></div>
+<div id="lb4"  class="lightbox-overlay"><img src="https://picsum.photos/seed/film4/900/600"  alt="Velika slika 4"  loading="lazy"><p class="lightbox-caption">Slika 4</p><a href="#" class="lightbox-close">&#x2715; Zatvori</a></div>
+<div id="lb5"  class="lightbox-overlay"><img src="https://picsum.photos/seed/film5/900/600"  alt="Velika slika 5"  loading="lazy"><p class="lightbox-caption">Slika 5</p><a href="#" class="lightbox-close">&#x2715; Zatvori</a></div>
+<div id="lb6"  class="lightbox-overlay"><img src="https://picsum.photos/seed/film6/900/600"  alt="Velika slika 6"  loading="lazy"><p class="lightbox-caption">Slika 6</p><a href="#" class="lightbox-close">&#x2715; Zatvori</a></div>
+<div id="lb7"  class="lightbox-overlay"><img src="https://picsum.photos/seed/film7/900/600"  alt="Velika slika 7"  loading="lazy"><p class="lightbox-caption">Slika 7</p><a href="#" class="lightbox-close">&#x2715; Zatvori</a></div>
+<div id="lb8"  class="lightbox-overlay"><img src="https://picsum.photos/seed/film8/900/600"  alt="Velika slika 8"  loading="lazy"><p class="lightbox-caption">Slika 8</p><a href="#" class="lightbox-close">&#x2715; Zatvori</a></div>
+<div id="lb9"  class="lightbox-overlay"><img src="https://picsum.photos/seed/film9/900/600"  alt="Velika slika 9"  loading="lazy"><p class="lightbox-caption">Slika 9</p><a href="#" class="lightbox-close">&#x2715; Zatvori</a></div>
+<div id="lb10" class="lightbox-overlay"><img src="https://picsum.photos/seed/film10/900/600" alt="Velika slika 10" loading="lazy"><p class="lightbox-caption">Slika 10</p><a href="#" class="lightbox-close">&#x2715; Zatvori</a></div>
+<div id="lb11" class="lightbox-overlay"><img src="https://picsum.photos/seed/film11/900/600" alt="Velika slika 11" loading="lazy"><p class="lightbox-caption">Slika 11</p><a href="#" class="lightbox-close">&#x2715; Zatvori</a></div>
+<div id="lb12" class="lightbox-overlay"><img src="https://picsum.photos/seed/film12/900/600" alt="Velika slika 12" loading="lazy"><p class="lightbox-caption">Slika 12</p><a href="#" class="lightbox-close">&#x2715; Zatvori</a></div>
+<div id="lb13" class="lightbox-overlay"><img src="https://picsum.photos/seed/film13/900/600" alt="Velika slika 13" loading="lazy"><p class="lightbox-caption">Slika 13</p><a href="#" class="lightbox-close">&#x2715; Zatvori</a></div>
+<div id="lb14" class="lightbox-overlay"><img src="https://picsum.photos/seed/film14/900/600" alt="Velika slika 14" loading="lazy"><p class="lightbox-caption">Slika 14</p><a href="#" class="lightbox-close">&#x2715; Zatvori</a></div>
+<div id="lb15" class="lightbox-overlay"><img src="https://picsum.photos/seed/film15/900/600" alt="Velika slika 15" loading="lazy"><p class="lightbox-caption">Slika 15</p><a href="#" class="lightbox-close">&#x2715; Zatvori</a></div>
+<div id="lb16" class="lightbox-overlay"><img src="https://picsum.photos/seed/film16/900/600" alt="Velika slika 16" loading="lazy"><p class="lightbox-caption">Slika 16</p><a href="#" class="lightbox-close">&#x2715; Zatvori</a></div>
+
+  <!-- CSS-only mobile menu toggle -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
+
+  <!-- Zaglavlje -->
+  <header role="banner">
+    <h1>
+      <span class="accent">NET</span>FLIX
+      <span style="color: var(--color-text-muted); font-size: 1rem; font-weight: 400; margin-left: 0.5rem;">| Galerija</span>
+    </h1>
+    <label for="menu-toggle" class="menu-btn" aria-label="Otvori navigaciju">&#9776; Menu</label>
+  </header>
+
+  <div class="page-wrapper">
+
+    <!-- Primarna navigacija -->
+    <nav aria-label="Primarna navigacija" role="navigation">
+      <ul>
+        <li><a href="index.html">&#127916; Početna</a></li>
+        <li><a href="grafikon.html">&#128200; Grafikoni</a></li>
+        <li><a href="slike.html" class="active" aria-current="page">&#128444; Galerija</a></li>
+      </ul>
+    </nav>
+
+    <main id="main-content" aria-label="Galerija slika filmova">
+
+      <!-- Galerija slika - CSS Grid layout -->
+      <!-- ARIA: role="region" s labelom za čitače zaslona -->
+      <section class="galerija" role="region" aria-label="Galerija filmskih fotografija">
+        <h1>Galerija slika</h1>
+
+        <!-- Svaka figure koristi:
+             - href="#lbN" za CSS :target lightbox (bez JS!)
+             - loading="lazy" za optimizaciju učitavanja
+             - alt za pristupačnost (ARIA)
+        -->
+
+        <figure class="galerija_slika">
+          <a href="#lb1" aria-label="Otvori sliku 1 u punoj veličini">
+            <img src="https://picsum.photos/300/200?random=1" alt="Filmska scena 1 - dramska" loading="lazy" width="300" height="200">
+          </a>
+          <figcaption>Slika 1</figcaption>
+        </figure>
+
+        <figure class="galerija_slika">
+          <a href="#lb2" aria-label="Otvori sliku 2 u punoj veličini">
+            <img src="https://picsum.photos/300/200?random=2" alt="Filmska scena 2 - akcijska" loading="lazy" width="300" height="200">
+          </a>
+          <figcaption>Slika 2</figcaption>
+        </figure>
+
+        <figure class="galerija_slika">
+          <a href="#lb3" aria-label="Otvori sliku 3 u punoj veličini">
+            <img src="https://picsum.photos/300/200?random=3" alt="Filmska scena 3 - komedija" loading="lazy" width="300" height="200">
+          </a>
+          <figcaption>Slika 3</figcaption>
+        </figure>
+
+        <figure class="galerija_slika">
+          <a href="#lb4" aria-label="Otvori sliku 4 u punoj veličini">
+            <img src="https://picsum.photos/300/200?random=4" alt="Filmska scena 4 - dokumentarni" loading="lazy" width="300" height="200">
+          </a>
+          <figcaption>Slika 4</figcaption>
+        </figure>
+
+        <figure class="galerija_slika">
+          <a href="#lb5" aria-label="Otvori sliku 5 u punoj veličini">
+            <img src="https://picsum.photos/300/200?random=5" alt="Filmska scena 5 - drama" loading="lazy" width="300" height="200">
+          </a>
+          <figcaption>Slika 5</figcaption>
+        </figure>
+
+        <figure class="galerija_slika">
+          <a href="#lb6" aria-label="Otvori sliku 6 u punoj veličini">
+            <img src="https://picsum.photos/300/200?random=6" alt="Filmska scena 6 - triler" loading="lazy" width="300" height="200">
+          </a>
+          <figcaption>Slika 6</figcaption>
+        </figure>
+
+        <figure class="galerija_slika">
+          <a href="#lb7" aria-label="Otvori sliku 7 u punoj veličini">
+            <img src="https://picsum.photos/300/200?random=7" alt="Filmska scena 7 - sci-fi" loading="lazy" width="300" height="200">
+          </a>
+          <figcaption>Slika 7</figcaption>
+        </figure>
+
+        <figure class="galerija_slika">
+          <a href="#lb8" aria-label="Otvori sliku 8 u punoj veličini">
+            <img src="https://picsum.photos/300/200?random=8" alt="Filmska scena 8 - animacija" loading="lazy" width="300" height="200">
+          </a>
+          <figcaption>Slika 8</figcaption>
+        </figure>
+
+        <figure class="galerija_slika">
+          <a href="#lb9" aria-label="Otvori sliku 9 u punoj veličini">
+            <img src="https://picsum.photos/300/200?random=9" alt="Filmska scena 9 - horror" loading="lazy" width="300" height="200">
+          </a>
+          <figcaption>Slika 9</figcaption>
+        </figure>
+
+        <figure class="galerija_slika">
+          <a href="#lb10" aria-label="Otvori sliku 10 u punoj veličini">
+            <img src="https://picsum.photos/300/200?random=10" alt="Filmska scena 10 - romantična" loading="lazy" width="300" height="200">
+          </a>
+          <figcaption>Slika 10</figcaption>
+        </figure>
+
+        <figure class="galerija_slika">
+          <a href="#lb11" aria-label="Otvori sliku 11 u punoj veličini">
+            <img src="https://picsum.photos/300/200?random=11" alt="Filmska scena 11 - glazbena" loading="lazy" width="300" height="200">
+          </a>
+          <figcaption>Slika 11</figcaption>
+        </figure>
+
+        <figure class="galerija_slika">
+          <a href="#lb12" aria-label="Otvori sliku 12 u punoj veličini">
+            <img src="https://picsum.photos/300/200?random=12" alt="Filmska scena 12 - obiteljska" loading="lazy" width="300" height="200">
+          </a>
+          <figcaption>Slika 12</figcaption>
+        </figure>
+
+        <figure class="galerija_slika">
+          <a href="#lb13" aria-label="Otvori sliku 13 u punoj veličini">
+            <img src="https://picsum.photos/300/200?random=13" alt="Filmska scena 13 - western" loading="lazy" width="300" height="200">
+          </a>
+          <figcaption>Slika 13</figcaption>
+        </figure>
+
+        <figure class="galerija_slika">
+          <a href="#lb14" aria-label="Otvori sliku 14 u punoj veličini">
+            <img src="https://picsum.photos/300/200?random=14" alt="Filmska scena 14 - sport" loading="lazy" width="300" height="200">
+          </a>
+          <figcaption>Slika 14</figcaption>
+        </figure>
+
+        <figure class="galerija_slika">
+          <a href="#lb15" aria-label="Otvori sliku 15 u punoj veličini">
+            <img src="https://picsum.photos/300/200?random=15" alt="Filmska scena 15 - akcija" loading="lazy" width="300" height="200">
+          </a>
+          <figcaption>Slika 15</figcaption>
+        </figure>
+
+        <figure class="galerija_slika">
+          <a href="#lb16" aria-label="Otvori sliku 16 u punoj veličini">
+            <img src="https://picsum.photos/300/200?random=16" alt="Filmska scena 16 - drama" loading="lazy" width="300" height="200">
+          </a>
+          <figcaption>Slika 16</figcaption>
+        </figure>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Podnožje -->
+  <footer role="contentinfo">
+    <p>&copy; 2025 Web Programiranje. Sva prava pridržana.</p>
+  </footer>
+
+</body>
+</html>
