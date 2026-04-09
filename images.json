@@ -1,0 +1,7 @@
+[
+  { "thumb": "https://picsum.photos/300/200?random=1", "full": "https://picsum.photos/seed/film1/900/600", "id": "slika1", "title": "Slika 1" },
+  { "thumb": "https://picsum.photos/300/200?random=2", "full": "https://picsum.photos/seed/film2/900/600", "id": "slika2", "title": "Slika 2" },
+  { "thumb": "https://picsum.photos/300/200?random=3", "full": "https://picsum.photos/seed/film3/900/600", "id": "slika3", "title": "Slika 3" },
+  { "thumb": "https://picsum.photos/300/200?random=4", "full": "https://picsum.photos/seed/film4/900/600", "id": "slika4", "title": "Slika 4" },
+  { "thumb": "https://picsum.photos/300/200?random=5", "full": "https://picsum.photos/seed/film5/900/600", "id": "slika5", "title": "Slika 5" }
+]

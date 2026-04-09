@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galerija filmskih slika iz Netflix kataloga.">
+
+  <link rel="stylesheet" href="/styles/style.css">
+  <link rel="stylesheet" href="/styles/style_slike.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <title>Galerija | Netflix Filmovi</title>
+</head>
+<body>
+
+  <!-- CSS-only lightbox overlayevi - dinamički generirani -->
+  <% images.forEach(image => { %>
+    <div id="<%= image.id %>" class="lightbox-overlay">
+      <img src="<%= image.full %>" alt="Velika <%= image.title %>" loading="lazy">
+      <p class="lightbox-caption"><%= image.title %></p>
+      <a href="#" class="lightbox-close">&#x2715; Zatvori</a>
+    </div>
+  <% }); %>
+
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
+
+  <header role="banner">
+    <h1>
+      <span class="accent">NET</span>FLIX
+      <span style="color: var(--color-text-muted); font-size: 1rem; font-weight: 400; margin-left: 0.5rem;">| Galerija</span>
+    </h1>
+    <label for="menu-toggle" class="menu-btn" aria-label="Otvori navigaciju">&#9776; Menu</label>
+  </header>
+
+  <div class="page-wrapper">
+
+    <nav aria-label="Primarna navigacija" role="navigation">
+      <ul>
+        <li><a href="/">&#127916; Početna</a></li>
+        <li><a href="/grafikon">&#128200; Grafikoni</a></li>
+        <li><a href="/slike" class="active" aria-current="page">&#128444; Galerija</a></li>
+      </ul>
+    </nav>
+
+    <main id="main-content" aria-label="Galerija slika filmova">
+      <section class="galerija" role="region" aria-label="Galerija filmskih fotografija">
+        <h1>Galerija slika</h1>
+
+        <!-- Dinamički generirane slike pomoću EJS-a -->
+        <% images.forEach(image => { %>
+          <figure class="galerija_slika">
+            <a href="#<%= image.id %>" aria-label="Otvori <%= image.title %> u punoj veličini">
+              <img src="<%= image.thumb %>" alt="Filmska scena - <%= image.title %>" loading="lazy" width="300" height="200">
+            </a>
+            <figcaption><%= image.title %></figcaption>
+          </figure>
+        <% }); %>
+
+      </section>
+    </main>
+  </div>
+
+  <footer role="contentinfo">
+    <p>&copy; 2025 Web Programiranje. Sva prava pridržana.</p>
+  </footer>
+
+</body>
+</html>
