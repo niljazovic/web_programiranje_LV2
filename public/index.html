@@ -6,23 +6,27 @@
 
   <!-- SEO meta tags: -->
   <meta name="description" content="Pregled nekih od Netflixovih filmova s dostupnom galerijom i grafikonima">
-
   <meta name="keywords" content="Netflix, filmovi, popis filmova, žanrovi, ocjene, streaming">
-
   <meta name="author" content="Nikola">
 
   <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/lv3.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
+  <!-- PapaParse za parsiranje CSV-a (mora biti prije scripts.js) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
   <title>Netflix Filmovi | Pregled kataloga</title>
 </head>
 <body>
 
+  <!-- Toast container za obavijesti -->
+  <div id="toast-container" aria-live="polite"></div>
+
   <!-- Checkbox za CSS-only toggle navigacije na mobilnim uređajima -->
-  <!-- Bez JavaScripta: input:checked + label + susjedni selektor -->
   <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
 
   <header role="banner">
@@ -30,7 +34,6 @@
       <span class="accent">NET</span>FLIX
       <span style="color: var(--color-text-muted); font-size: 1rem; font-weight: 400; margin-left: 0.5rem;">| Pregled filmova</span>
     </h1>
-    <!-- Label gumb koji togglea navigaciju na mobilnom (CSS-only) -->
     <label for="menu-toggle" class="menu-btn" aria-label="Otvori navigaciju">&#9776; Menu</label>
   </header>
 
@@ -38,8 +41,6 @@
 
     <nav aria-label="Primarna navigacija" role="navigation">
       <ul>
-        <!-- Navigacija je lijevo poravnata (text-align: left u CSS-u) -->
-        <!-- Vidljiva na desktopu, skrivena i otvorena klikom na mobilnom (CSS-only) -->
         <li><a href="index.html" class="active" aria-current="page">&#127916; Početna</a></li>
         <li><a href="grafikon.html">&#128200; Grafikoni</a></li>
         <li><a href=/slike>&#128444; Galerija</a></li>
@@ -76,211 +77,39 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>1</td>
-                  <td>Jaws</td>
-                  <td>1975</td>
-                  <td><span class="genre-badge">Action &amp; Adventure</span></td>
-                  <td>124 min</td>
-                  <td><span class="rating-badge">PG</span></td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td>Training Day</td>
-                  <td>2001</td>
-                  <td><span class="genre-badge">Dramas</span></td>
-                  <td>122 min</td>
-                  <td><span class="rating-badge">R</span></td>
-                </tr>
-                <tr>
-                  <td>3</td>
-                  <td>Safe House</td>
-                  <td>2012</td>
-                  <td><span class="genre-badge">Action &amp; Adventure</span></td>
-                  <td>115 min</td>
-                  <td><span class="rating-badge">R</span></td>
-                </tr>
-                <tr>
-                  <td>4</td>
-                  <td>Grown Ups</td>
-                  <td>2010</td>
-                  <td><span class="genre-badge">Comedies</span></td>
-                  <td>103 min</td>
-                  <td><span class="rating-badge">PG-13</span></td>
-                </tr>
-                <tr>
-                  <td>5</td>
-                  <td>Dark Skies</td>
-                  <td>2013</td>
-                  <td><span class="genre-badge">Horror Movies</span></td>
-                  <td>97 min</td>
-                  <td><span class="rating-badge">PG-13</span></td>
-                </tr>
-                <tr>
-                  <td>6</td>
-                  <td>Paranoia</td>
-                  <td>2013</td>
-                  <td><span class="genre-badge">Thrillers</span></td>
-                  <td>106 min</td>
-                  <td><span class="rating-badge">PG-13</span></td>
-                </tr>
-                <tr>
-                  <td>7</td>
-                  <td>Birth of the Dragon</td>
-                  <td>2017</td>
-                  <td><span class="genre-badge">Action &amp; Adventure</span></td>
-                  <td>96 min</td>
-                  <td><span class="rating-badge">PG-13</span></td>
-                </tr>
-                <tr>
-                  <td>8</td>
-                  <td>Kate</td>
-                  <td>2021</td>
-                  <td><span class="genre-badge">Action &amp; Adventure</span></td>
-                  <td>106 min</td>
-                  <td><span class="rating-badge">R</span></td>
-                </tr>
-                <tr>
-                  <td>9</td>
-                  <td>The Starling</td>
-                  <td>2021</td>
-                  <td><span class="genre-badge">Comedies</span></td>
-                  <td>104 min</td>
-                  <td><span class="rating-badge">PG-13</span></td>
-                </tr>
-                <tr>
-                  <td>10</td>
-                  <td>Sankofa</td>
-                  <td>1993</td>
-                  <td><span class="genre-badge">Dramas</span></td>
-                  <td>125 min</td>
-                  <td><span class="rating-badge">TV-MA</span></td>
-                </tr>
-                <tr>
-                  <td>11</td>
-                  <td>Dick Johnson Is Dead</td>
-                  <td>2020</td>
-                  <td><span class="genre-badge">Documentaries</span></td>
-                  <td>90 min</td>
-                  <td><span class="rating-badge">PG-13</span></td>
-                </tr>
-                <tr>
-                  <td>12</td>
-                  <td>Jaws 2</td>
-                  <td>1978</td>
-                  <td><span class="genre-badge">Dramas</span></td>
-                  <td>116 min</td>
-                  <td><span class="rating-badge">PG</span></td>
-                </tr>
-                <tr>
-                  <td>13</td>
-                  <td>Jaws 3</td>
-                  <td>1983</td>
-                  <td><span class="genre-badge">Action &amp; Adventure</span></td>
-                  <td>98 min</td>
-                  <td><span class="rating-badge">PG</span></td>
-                </tr>
-                <tr>
-                  <td>14</td>
-                  <td>Paradise Hills</td>
-                  <td>2019</td>
-                  <td><span class="genre-badge">Sci-Fi &amp; Fantasy</span></td>
-                  <td>95 min</td>
-                  <td><span class="rating-badge">TV-MA</span></td>
-                </tr>
-                <tr>
-                  <td>15</td>
-                  <td>Final Account</td>
-                  <td>2021</td>
-                  <td><span class="genre-badge">Documentaries</span></td>
-                  <td>94 min</td>
-                  <td><span class="rating-badge">PG-13</span></td>
-                </tr>
-                <tr>
-                  <td>16</td>
-                  <td>Untold: Breaking Point</td>
-                  <td>2021</td>
-                  <td><span class="genre-badge">Documentaries</span></td>
-                  <td>80 min</td>
-                  <td><span class="rating-badge">TV-MA</span></td>
-                </tr>
-                <tr>
-                  <td>17</td>
-                  <td>Show Dogs</td>
-                  <td>2018</td>
-                  <td><span class="genre-badge">Children &amp; Family</span></td>
-                  <td>90 min</td>
-                  <td><span class="rating-badge">PG</span></td>
-                </tr>
-                <tr>
-                  <td>18</td>
-                  <td>A Champion Heart</td>
-                  <td>2018</td>
-                  <td><span class="genre-badge">Children &amp; Family</span></td>
-                  <td>90 min</td>
-                  <td><span class="rating-badge">G</span></td>
-                </tr>
-                <tr>
-                  <td>19</td>
-                  <td>Jaws: The Revenge</td>
-                  <td>1987</td>
-                  <td><span class="genre-badge">Action &amp; Adventure</span></td>
-                  <td>91 min</td>
-                  <td><span class="rating-badge">PG-13</span></td>
-                </tr>
-                <tr>
-                  <td>20</td>
-                  <td>The Starling Girl</td>
-                  <td>2023</td>
-                  <td><span class="genre-badge">Dramas</span></td>
-                  <td>111 min</td>
-                  <td><span class="rating-badge">R</span></td>
-                </tr>
+                <tr><td>1</td><td>Jaws</td><td>1975</td><td><span class="genre-badge">Action &amp; Adventure</span></td><td>124 min</td><td><span class="rating-badge">PG</span></td></tr>
+                <tr><td>2</td><td>Training Day</td><td>2001</td><td><span class="genre-badge">Dramas</span></td><td>122 min</td><td><span class="rating-badge">R</span></td></tr>
+                <tr><td>3</td><td>Safe House</td><td>2012</td><td><span class="genre-badge">Action &amp; Adventure</span></td><td>115 min</td><td><span class="rating-badge">R</span></td></tr>
+                <tr><td>4</td><td>Grown Ups</td><td>2010</td><td><span class="genre-badge">Comedies</span></td><td>103 min</td><td><span class="rating-badge">PG-13</span></td></tr>
+                <tr><td>5</td><td>Dark Skies</td><td>2013</td><td><span class="genre-badge">Horror Movies</span></td><td>97 min</td><td><span class="rating-badge">PG-13</span></td></tr>
+                <tr><td>6</td><td>Paranoia</td><td>2013</td><td><span class="genre-badge">Thrillers</span></td><td>106 min</td><td><span class="rating-badge">PG-13</span></td></tr>
+                <tr><td>7</td><td>Birth of the Dragon</td><td>2017</td><td><span class="genre-badge">Action &amp; Adventure</span></td><td>96 min</td><td><span class="rating-badge">PG-13</span></td></tr>
+                <tr><td>8</td><td>Kate</td><td>2021</td><td><span class="genre-badge">Action &amp; Adventure</span></td><td>106 min</td><td><span class="rating-badge">R</span></td></tr>
+                <tr><td>9</td><td>The Starling</td><td>2021</td><td><span class="genre-badge">Comedies</span></td><td>104 min</td><td><span class="rating-badge">PG-13</span></td></tr>
+                <tr><td>10</td><td>Sankofa</td><td>1993</td><td><span class="genre-badge">Dramas</span></td><td>125 min</td><td><span class="rating-badge">TV-MA</span></td></tr>
+                <tr><td>11</td><td>Dick Johnson Is Dead</td><td>2020</td><td><span class="genre-badge">Documentaries</span></td><td>90 min</td><td><span class="rating-badge">PG-13</span></td></tr>
+                <tr><td>12</td><td>Jaws 2</td><td>1978</td><td><span class="genre-badge">Dramas</span></td><td>116 min</td><td><span class="rating-badge">PG</span></td></tr>
+                <tr><td>13</td><td>Jaws 3</td><td>1983</td><td><span class="genre-badge">Action &amp; Adventure</span></td><td>98 min</td><td><span class="rating-badge">PG</span></td></tr>
+                <tr><td>14</td><td>Paradise Hills</td><td>2019</td><td><span class="genre-badge">Sci-Fi &amp; Fantasy</span></td><td>95 min</td><td><span class="rating-badge">TV-MA</span></td></tr>
+                <tr><td>15</td><td>Final Account</td><td>2021</td><td><span class="genre-badge">Documentaries</span></td><td>94 min</td><td><span class="rating-badge">PG-13</span></td></tr>
+                <tr><td>16</td><td>Untold: Breaking Point</td><td>2021</td><td><span class="genre-badge">Documentaries</span></td><td>80 min</td><td><span class="rating-badge">TV-MA</span></td></tr>
+                <tr><td>17</td><td>Show Dogs</td><td>2018</td><td><span class="genre-badge">Children &amp; Family</span></td><td>90 min</td><td><span class="rating-badge">PG</span></td></tr>
+                <tr><td>18</td><td>A Champion Heart</td><td>2018</td><td><span class="genre-badge">Children &amp; Family</span></td><td>90 min</td><td><span class="rating-badge">G</span></td></tr>
+                <tr><td>19</td><td>Jaws: The Revenge</td><td>1987</td><td><span class="genre-badge">Action &amp; Adventure</span></td><td>91 min</td><td><span class="rating-badge">PG-13</span></td></tr>
+                <tr><td>20</td><td>The Starling Girl</td><td>2023</td><td><span class="genre-badge">Dramas</span></td><td>111 min</td><td><span class="rating-badge">R</span></td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
-        <!-- Aside s fotografijama - desno od tablice na desktopu, ispod na mobilnom -->
-        <!-- ARIA: role="complementary" jer je dodatni sadržaj uz glavni -->
+        <!-- Aside s fotografijama -->
         <aside role="complementary" aria-label="Galerija slika filmova">
           <h3>Istaknuti</h3>
           <div class="aside-images">
-            <!-- Desktop slika (veća) / Mobile slika (manja, optimizirana) -->
-            <!-- Mijenja se ovisno o veličini ekrana putem CSS media querija -->
-            <img
-              class="aside-img img-desktop"
-              src="https://cdng.europosters.eu/pod_public/750/262718.jpg"
-              alt="Istaknuti film - poster 1"
-              loading="lazy"
-              width="200"
-              height="280"
-            >
-            <!-- Manja slika za mobilne uređaje -->
-            <img
-              class="aside-img img-mobile"
-              src="https://cdng.europosters.eu/pod_public/750/262718.jpg"
-              alt="Istaknuti film - thumbnail 1"
-              loading="lazy"
-              width="150"
-              height="100"
-            >
-            <img
-              class="aside-img img-desktop"
-              src="https://m.media-amazon.com/images/M/MV5BMjRlNjUwOGYtNGQxZS00ZjhkLTg0NDgtYjcwNzZlNDU2YjBlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
-              alt="Istaknuti film - poster 2"
-              loading="lazy"
-              width="200"
-              height="280"
-            >
-            <img
-              class="aside-img img-mobile"
-              src="https://m.media-amazon.com/images/M/MV5BMjRlNjUwOGYtNGQxZS00ZjhkLTg0NDgtYjcwNzZlNDU2YjBlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
-              alt="Istaknuti film - thumbnail 2"
-              loading="lazy"
-              width="150"
-              height="100"
-            >
+            <img class="aside-img img-desktop" src="https://cdng.europosters.eu/pod_public/750/262718.jpg" alt="Istaknuti film - poster 1" loading="lazy" width="200" height="280">
+            <img class="aside-img img-mobile" src="https://cdng.europosters.eu/pod_public/750/262718.jpg" alt="Istaknuti film - thumbnail 1" loading="lazy" width="150" height="100">
+            <img class="aside-img img-desktop" src="https://m.media-amazon.com/images/M/MV5BMjRlNjUwOGYtNGQxZS00ZjhkLTg0NDgtYjcwNzZlNDU2YjBlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Istaknuti film - poster 2" loading="lazy" width="200" height="280">
+            <img class="aside-img img-mobile" src="https://m.media-amazon.com/images/M/MV5BMjRlNjUwOGYtNGQxZS00ZjhkLTg0NDgtYjcwNzZlNDU2YjBlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Istaknuti film - thumbnail 2" loading="lazy" width="150" height="100">
           </div>
         </aside>
       </div>
@@ -294,12 +123,131 @@
         </p>
       </article>
 
+      <!-- ============= LV3 - ZADATAK 1: Dohvat i prikaz ========== -->
+
+      <section class="lv3-section" aria-labelledby="lv3-zad1">
+        <div class="lv3-section-header">
+          <h2 id="lv3-zad1">Popis filmova</h2>
+        </div>
+
+        <div class="lv3-layout">
+
+          <!-- Glavna tablica s filmovima -->
+          <div class="lv3-main">
+
+            <!-- ====== LV3 - ZADATAK 2: Filtriranje ============== -->
+
+            <div class="filteri-wrapper" aria-label="Filteri za filmove">
+              <div class="lv3-badge-inline">
+                <strong>Filtriranje filmova</strong>
+              </div>
+
+              <div class="filteri-grid">
+
+                <!-- Filter 1: Žanr (dropdown) -->
+                <div class="filter-group">
+                  <label for="filter-zanr">🎭 Žanr</label>
+                  <select id="filter-zanr">
+                    <option value="">— Svi žanrovi —</option>
+                    <!-- Dinamički popunjeno iz CSV-a -->
+                  </select>
+                </div>
+
+                <!-- Filter 2: Pretraga naslova (text input) -->
+                <div class="filter-group">
+                  <label for="filter-naslov">🔍 Pretraži naslov</label>
+                  <input type="text" id="filter-naslov" placeholder="npr. Godfather...">
+                </div>
+
+                <!-- Filter 3: Minimalna ocjena (range slider) -->
+                <div class="filter-group">
+                  <label for="filter-ocjena">
+                    ⭐ Min. ocjena:
+                    <span id="ocjena-vrijednost" class="slider-val">8.5</span>
+                  </label>
+                  <input type="range" id="filter-ocjena" min="0" max="10" step="0.1" value="8.5">
+                </div>
+
+                <!-- Filter 4: Maksimalna godina (range slider) -->
+                <div class="filter-group">
+                  <label for="filter-godina">
+                    📅 Do godine:
+                    <span id="godina-vrijednost" class="slider-val">2024</span>
+                  </label>
+                  <input type="range" id="filter-godina" min="1950" max="2024" step="1" value="2024">
+                </div>
+
+              </div>
+
+              <div class="filteri-akcije">
+                <button id="btn-filtriraj" class="btn-primary">Filtriraj</button>
+                <button id="btn-reset" class="btn-secondary">Resetiraj</button>
+                <span id="rezultati-info" class="rezultati-info"></span>
+              </div>
+            </div>
+
+            <!-- Tablica s filmovima iz CSV-a -->
+            <div class="table-wrapper" role="region" aria-label="Tablica filmova iz CSV-a" tabindex="0">
+              <table id="filmovi-csv-tablica">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Naslov</th>
+                    <th scope="col">Godina</th>
+                    <th scope="col">Žanr</th>
+                    <th scope="col">Trajanje</th>
+                    <th scope="col">Ocjena</th>
+                    <th scope="col">Košarica</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Dinamički popunjeno JavaScriptom -->
+                  <tr>
+                    <td colspan="7" style="text-align:center; padding: 2rem; color: var(--color-text-muted);">
+                      Učitavanje filmova...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div><!-- /.lv3-main -->
+
+          <!-- ====== LV3 - ZADATAK 3: Košarica ================= -->
+
+          <aside id="kosarica-aside" role="complementary" aria-label="Košarica za posudbu">
+            <div class="kosarica-header">
+              <h3>
+                🎬 Košarica
+                <span id="kosarica-broj" class="kosarica-broj">0</span>
+              </h3>
+            </div>
+
+            <p id="kosarica-prazna" class="kosarica-prazna-msg">
+              Dodajte filmove klikom na "+ Dodaj" u tablici.
+            </p>
+
+            <ul id="lista-kosarice" class="lista-kosarice" aria-label="Filmovi u košarici">
+              <!-- Dinamički popunjeno -->
+            </ul>
+
+            <button id="btn-potvrdi" class="btn-potvrdi">
+              ✅ Potvrdi posudbu
+            </button>
+          </aside>
+
+        </div><!-- /.lv3-layout -->
+      </section>
+
     </main>
   </div>
 
   <footer role="contentinfo">
     <p>&copy; 2025 Web Programiranje. Sva prava pridržana.</p>
   </footer>
+
+  <!-- Scripts.js MORA biti na kraju body-a, NAKON PapaParse u head-u -->
+  <script src="scripts.js"></script>
 
 </body>
 </html>
